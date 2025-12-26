@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마우스에 움직이는 이미지</title>
+    
+    <style>
+        *{padding: 0; margin:0;}
+        .wrap {width: 100%; overflow: hidden;margin: auto }
+        .imgBoard {width: 100%; height: 100vh; background: #1f1f1f; color:#ece0c7; display: flex; justify-content: center;align-items: center; position: relative; overflow: hidden;}
+        .imgBoard .title {font-size: 72px; color:#fff; text-align: center;}
+        #js-scene {width: 1400px; height: 800px; position: absolute; }
+        #js-scene .layer p {position: relative; border-radius: 50px; }
+        #js-scene .layer:nth-child(1) p {width: 250px;z-index: 1; top: calc(40vh - 350px); left: calc(0vw + 0px); }
+        #js-scene .layer:nth-child(2) p {width: 250px; top: calc(60vh - 200px); left: calc(10vw - 250px);  }
+        #js-scene .layer:nth-child(3) p {width: 250px; top: calc(50vh - 200px); left: calc(20vw - 100px);}
+        #js-scene .layer:nth-child(4) p {width: 250px; top: calc(10vh - 0px); left: calc(30vw - 0px); }
+        #js-scene .layer:nth-child(5) p {width: 250px; top: calc(0vh + 0px); left: calc(50vw - 0px); }
+        #js-scene .layer:nth-child(6) p {width: 250px; top: calc(35vh + 0px); left: calc(55vw - 0px);}
+        #js-scene .layer p img {width: 100%;}
+       .rotateWrapper { display: inline-block; transform-origin: center center;}
+
+
+    </style>
+</head>
+<body>
+   <div class="wrap">
+       <section class="imgBoard">
+           <h3 class="title">J.young's Portfolio</h3>
+           <div  id="js-scene">
+            <div class="layer" data-depth="1.2">
+                <p>
+                  <span class="rotateWrapper">
+                    <img src="img/L_J.png" alt="">
+                  </span>
+                </p>
+              </div>
+              
+              <div class="layer" data-depth="2">
+                <p>
+                  <span class="rotateWrapper">
+                    <img src="img/L_Y.png" alt="">
+                  </span>
+                </p>
+              </div>
+              
+              <div class="layer" data-depth="1.3">
+                <p>
+                  <span class="rotateWrapper">
+                    <img src="img/L_O.png" alt="">
+                  </span>
+                </p>
+              </div>
+              
+              <div class="layer" data-depth="2">
+                <p>
+                  <span class="rotateWrapper">
+                    <img src="img/L_U.png" alt="">
+                  </span>
+                </p>
+              </div>
+              
+              <div class="layer" data-depth="1.8">
+                <p>
+                  <span class="rotateWrapper">
+                    <img src="img/L_N.png" alt="">
+                  </span>
+                </p>
+              </div>
+              
+              <div class="layer" data-depth="2">
+                <p>
+                  <span class="rotateWrapper">
+                    <img src="img/L_G.png" alt="">
+                  </span>
+                </p>
+              </div>           
+           </div>
+           <!-- parallax.js는 .layer에 설정된 data-depth를 사용해 x, y 이동(translate)을 제어합니다.
+           우리는 그 안쪽에 위치한 .rotateWrapper에만 rotate()를 적용해, 서로 충돌을 피합니다. -->
+       </section>
+   </div>
+   <script src="js/jquery-3.3.1.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js"></script>
+ <!-- <script src="js/script_rotate.js"></script> -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js"></script>
+ <script>
+   // 1) parallax.js 초기화
+   const scene = document.getElementById('js-scene');
+   const parallaxInstance = new Parallax(scene);
+ 
+   // 2) 마우스 움직임에 따른 회전 (별도 이벤트)
+   document.addEventListener('mousemove', (e) => {
+     // 화면 중앙 기준값 구하기
+     const centerX = window.innerWidth / 2;
+     const centerY = window.innerHeight / 2;
+ 
+     // rotateWrapper 요소 전부 선택
+     const wrappers = document.querySelectorAll('.rotateWrapper');
+ 
+     wrappers.forEach((wrapper, idx) => {
+       // 화면 중심과의 차이
+       const offsetX = e.clientX - centerX; 
+       const offsetY = e.clientY - centerY;
+ 
+       // 회전 강도 설정 (취향껏 조정 가능)
+       const rotateVal = (offsetX + offsetY) * 0.02;  
+ 
+       // wrapper에만 rotate 적용 (기존 translate는 parallax.js가 부모에 적용)
+       // 이미 CSS transform이 있을 수 있으므로, 기존 transform과 별도 관리하는 것이 좋습니다.
+       // 간단히 덮어쓰려면:
+       wrapper.style.transform = `rotate(${rotateVal}deg)`;
+     });
+   });
+ </script>
+</body>
+</html>
